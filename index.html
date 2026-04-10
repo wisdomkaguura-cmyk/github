@@ -1,0 +1,628 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Zawalink – Empowering Education Through Sponsorship</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,700;0,900;1,700&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --navy:       #0a1628;
+  --royal:      #1a3a8f;
+  --blue:       #2563eb;
+  --blue-mid:   #3b82f6;
+  --sky:        #60a5fa;
+  --gold:       #f59e0b;
+  --gold-light: #fbbf24;
+  --green:      #059669;
+  --white:      #ffffff;
+  --off-white:  #f0f4ff;
+  --muted:      #94a3b8;
+  --card-dark:  #0f1f45;
+}
+
+*, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: 'Outfit', sans-serif;
+  background: var(--navy);
+  color: var(--white);
+  overflow-x: hidden;
+}
+
+/* BACKGROUND */
+.bg-canvas {
+  position: fixed; inset: 0; z-index: 0; pointer-events: none;
+  background:
+    radial-gradient(ellipse 80% 60% at 20% 10%, rgba(37,99,235,0.18) 0%, transparent 60%),
+    radial-gradient(ellipse 60% 50% at 85% 80%, rgba(245,158,11,0.09) 0%, transparent 55%),
+    radial-gradient(ellipse 50% 70% at 60% 40%, rgba(5,150,105,0.07) 0%, transparent 60%),
+    var(--navy);
+}
+.bg-canvas::after {
+  content: '';
+  position: absolute; inset: 0;
+  background-image:
+    linear-gradient(rgba(37,99,235,0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(37,99,235,0.04) 1px, transparent 1px);
+  background-size: 60px 60px;
+}
+
+.deco {
+  position: fixed; pointer-events: none; z-index: 0;
+  border-radius: 50%; filter: blur(80px); opacity: 0.12;
+  animation: floatDeco 18s ease-in-out infinite;
+}
+.deco-1 { width:400px; height:400px; background:var(--blue); top:-100px; left:-100px; animation-delay:0s; }
+.deco-2 { width:300px; height:300px; background:var(--gold); bottom:-80px; right:-80px; animation-delay:-6s; }
+.deco-3 { width:200px; height:200px; background:var(--green); top:50%; left:60%; animation-delay:-12s; }
+
+@keyframes floatDeco {
+  0%,100% { transform: translate(0,0) scale(1); }
+  33%      { transform: translate(30px,-40px) scale(1.05); }
+  66%      { transform: translate(-20px,30px) scale(0.97); }
+}
+
+nav, main, footer { position: relative; z-index: 10; }
+
+/* NAV */
+nav {
+  position: fixed; top:0; left:0; right:0; z-index:100;
+  display: flex; align-items:center; justify-content:space-between;
+  padding: 16px 40px;
+  background: rgba(10,22,40,0.85);
+  backdrop-filter: blur(16px);
+  border-bottom: 1px solid rgba(37,99,235,0.2);
+}
+.nav-logo {
+  font-family: 'Fraunces', serif;
+  font-size: 1.65rem; font-weight: 900;
+  letter-spacing: -0.5px; color: var(--white);
+}
+.nav-logo .dot { color: var(--gold); }
+.nav-links { display:flex; gap:30px; list-style:none; }
+.nav-links a {
+  font-size:0.82rem; font-weight:500; letter-spacing:0.8px;
+  color: var(--muted); text-decoration:none;
+  text-transform:uppercase; transition: color 0.2s;
+}
+.nav-links a:hover { color: var(--sky); }
+.nav-cta {
+  background: var(--blue); color: var(--white);
+  padding: 10px 24px; border-radius: 6px;
+  font-size:0.82rem; font-weight:600; letter-spacing:0.5px;
+  text-decoration:none; text-transform:uppercase;
+  border: 1px solid rgba(96,165,250,0.3);
+  transition: all 0.2s;
+  box-shadow: 0 0 20px rgba(37,99,235,0.4);
+}
+.nav-cta:hover { background: var(--blue-mid); box-shadow: 0 0 30px rgba(37,99,235,0.6); transform: translateY(-1px); }
+
+/* HERO */
+.hero {
+  min-height: 100vh;
+  display: flex; flex-direction: column; justify-content: center; align-items: flex-start;
+  padding: 120px 40px 80px;
+  max-width: 860px;
+}
+.hero > * { animation: fadeUp 0.8s ease both; }
+.hero-tag  { animation-delay: 0.1s; }
+.hero h1   { animation-delay: 0.25s; }
+.hero p    { animation-delay: 0.4s; }
+.hero-btns { animation-delay: 0.55s; }
+.hero-stats{ animation-delay: 0.7s; }
+
+@keyframes fadeUp {
+  from { opacity:0; transform: translateY(28px); }
+  to   { opacity:1; transform: translateY(0); }
+}
+
+.hero-tag {
+  display: inline-flex; align-items:center; gap:8px;
+  background: rgba(37,99,235,0.15);
+  border: 1px solid rgba(96,165,250,0.35);
+  color: var(--sky); padding: 7px 16px; border-radius: 100px;
+  font-size:0.75rem; font-weight:600; letter-spacing:1.2px;
+  text-transform:uppercase; margin-bottom: 28px;
+}
+.hero-tag .pulse {
+  width:7px; height:7px; background:var(--sky); border-radius:50%;
+  animation: pulse 2s ease-in-out infinite;
+}
+@keyframes pulse {
+  0%,100% { opacity:1; transform:scale(1); box-shadow:0 0 0 0 rgba(96,165,250,0.5); }
+  50%      { opacity:0.7; transform:scale(1.2); box-shadow:0 0 0 6px rgba(96,165,250,0); }
+}
+
+.hero h1 {
+  font-family: 'Fraunces', serif;
+  font-size: clamp(3rem, 7vw, 5.5rem);
+  font-weight: 900; line-height: 1.05;
+  letter-spacing: -2px; margin-bottom: 28px;
+}
+.hero h1 em {
+  font-style: italic; color: var(--gold);
+  position: relative; display: inline-block;
+}
+.hero h1 em::after {
+  content: '';
+  position: absolute; bottom: -4px; left: 0; right: 0; height: 3px;
+  background: linear-gradient(90deg, var(--gold), transparent);
+  border-radius: 2px;
+}
+.hero p {
+  font-size: 1.15rem; line-height: 1.75;
+  color: rgba(255,255,255,0.65); max-width: 600px; margin-bottom: 40px;
+  font-weight: 300;
+}
+.hero-btns { display:flex; gap:14px; flex-wrap:wrap; margin-bottom: 64px; }
+
+.btn-primary {
+  background: var(--blue); color: var(--white);
+  padding: 16px 36px; border-radius: 6px;
+  font-size:0.95rem; font-weight:600; text-decoration:none;
+  border: 1px solid rgba(96,165,250,0.3);
+  box-shadow: 0 4px 24px rgba(37,99,235,0.45);
+  transition: all 0.2s; display:inline-block;
+}
+.btn-primary:hover { background:var(--blue-mid); transform:translateY(-2px); box-shadow:0 8px 32px rgba(37,99,235,0.55); }
+
+.btn-outline {
+  background: transparent; color: var(--white);
+  padding: 16px 36px; border-radius: 6px;
+  font-size:0.95rem; font-weight:600; text-decoration:none;
+  border: 1px solid rgba(255,255,255,0.2);
+  transition: all 0.2s; display:inline-block;
+}
+.btn-outline:hover { border-color: var(--sky); color: var(--sky); }
+
+/* STATS */
+.hero-stats {
+  display: flex;
+  border: 1px solid rgba(37,99,235,0.25);
+  border-radius: 12px; overflow: hidden;
+  background: rgba(15,31,69,0.6);
+  backdrop-filter: blur(10px);
+}
+.stat {
+  padding: 24px 36px; flex:1;
+  border-right: 1px solid rgba(37,99,235,0.2);
+  text-align: center;
+}
+.stat:last-child { border-right: none; }
+.stat-num {
+  font-family: 'Fraunces', serif;
+  font-size: 2.4rem; font-weight: 700;
+  color: var(--white); line-height:1;
+}
+.stat-num .accent { color: var(--gold); }
+.stat-label { font-size: 0.72rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.8px; margin-top: 6px; }
+
+/* SHARED */
+section { padding: 100px 40px; }
+.section-tag { font-size:0.75rem; font-weight:600; letter-spacing:1.5px; text-transform:uppercase; color: var(--sky); margin-bottom: 14px; display:block; }
+.section-title {
+  font-family: 'Fraunces', serif;
+  font-size: clamp(2rem, 4vw, 3rem);
+  font-weight: 900; line-height: 1.1;
+  letter-spacing: -1px; margin-bottom: 18px;
+}
+.section-sub { font-size: 1.05rem; color: rgba(255,255,255,0.55); line-height: 1.7; font-weight: 300; max-width: 560px; }
+
+/* MISSION */
+.mission {
+  background: rgba(15,31,69,0.5);
+  border-top: 1px solid rgba(37,99,235,0.15);
+  border-bottom: 1px solid rgba(37,99,235,0.15);
+  padding: 60px 40px;
+  display: grid; grid-template-columns: 1fr 2px 1fr;
+  align-items: center;
+}
+.mission-divider { background: linear-gradient(to bottom, transparent, rgba(37,99,235,0.5), transparent); height: 80px; align-self: center; }
+.mission-left { padding-right: 60px; }
+.mission-right { padding-left: 60px; }
+.mission-left p {
+  font-family: 'Fraunces', serif;
+  font-size: 1.6rem; font-weight: 700; line-height: 1.35;
+  font-style: italic; color: var(--white);
+}
+.mission-left p span { color: var(--gold); }
+.mission-right p { font-size: 1rem; color: rgba(255,255,255,0.6); line-height: 1.8; font-weight: 300; }
+
+/* HOW IT WORKS */
+.how { background: transparent; }
+.how-grid {
+  display: grid; grid-template-columns: repeat(4, 1fr);
+  margin-top: 56px;
+  border: 1px solid rgba(37,99,235,0.2);
+  border-radius: 16px; overflow: hidden;
+}
+.step {
+  background: rgba(15,31,69,0.6);
+  padding: 44px 32px; position: relative;
+  transition: background 0.3s;
+  border-right: 1px solid rgba(37,99,235,0.15);
+}
+.step:last-child { border-right: none; }
+.step:hover { background: rgba(26,58,143,0.45); }
+.step-num {
+  font-family: 'Fraunces', serif; font-size: 4rem; font-weight: 900;
+  color: rgba(37,99,235,0.2); line-height:1; margin-bottom: 24px; letter-spacing: -2px;
+}
+.step-icon { font-size: 1.8rem; margin-bottom: 16px; display: block; }
+.step h3 { font-size: 1.05rem; font-weight: 600; margin-bottom: 10px; color: var(--white); }
+.step p { font-size: 0.88rem; color: rgba(255,255,255,0.5); line-height: 1.7; font-weight: 300; }
+.step-bar { position: absolute; bottom: 0; left: 0; right: 0; height: 3px; background: linear-gradient(90deg, var(--blue), var(--sky)); transform: scaleX(0); transform-origin: left; transition: transform 0.35s ease; }
+.step:hover .step-bar { transform: scaleX(1); }
+
+/* AUDIENCE CARDS */
+.audience { padding: 100px 40px; }
+.audience-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: 56px; }
+.audience-card {
+  border-radius: 16px; padding: 52px 44px;
+  position: relative; overflow: hidden;
+  transition: transform 0.3s;
+}
+.audience-card:hover { transform: translateY(-6px); }
+.card-schools {
+  background: linear-gradient(135deg, #1a3a8f 0%, #0f2260 100%);
+  border: 1px solid rgba(96,165,250,0.25);
+}
+.card-financiers {
+  background: linear-gradient(135deg, #064e3b 0%, #022c22 100%);
+  border: 1px solid rgba(5,150,105,0.3);
+}
+.card-deco {
+  position: absolute; top: 20px; right: 28px;
+  font-family: 'Fraunces', serif; font-size: 8rem; font-weight: 900; line-height:1;
+  opacity: 0.06; color: var(--white); pointer-events: none; letter-spacing:-4px;
+}
+.card-icon {
+  width: 52px; height: 52px; border-radius: 12px;
+  display: flex; align-items:center; justify-content:center;
+  font-size: 1.5rem; margin-bottom: 28px;
+}
+.card-schools .card-icon { background: rgba(96,165,250,0.15); }
+.card-financiers .card-icon { background: rgba(5,150,105,0.15); }
+.audience-card h3 { font-family: 'Fraunces', serif; font-size: 1.75rem; font-weight: 700; margin-bottom: 16px; line-height: 1.2; }
+.audience-card p { font-size: 0.95rem; color: rgba(255,255,255,0.65); line-height: 1.75; font-weight: 300; margin-bottom: 32px; }
+.card-features { list-style: none; margin-bottom: 36px; }
+.card-features li { display: flex; align-items: center; gap: 10px; font-size: 0.88rem; color: rgba(255,255,255,0.7); padding: 7px 0; border-bottom: 1px solid rgba(255,255,255,0.06); }
+.card-features li:last-child { border-bottom: none; }
+.check { width: 18px; height: 18px; border-radius: 50%; display: flex; align-items:center; justify-content:center; font-size: 0.6rem; flex-shrink: 0; }
+.card-schools .check { background: rgba(96,165,250,0.2); color: var(--sky); }
+.card-financiers .check { background: rgba(5,150,105,0.2); color: #34d399; }
+.card-btn { display: inline-block; padding: 13px 28px; border-radius: 8px; font-size: 0.88rem; font-weight: 600; text-decoration: none; letter-spacing: 0.3px; transition: all 0.2s; }
+.card-schools .card-btn { background: rgba(37,99,235,0.9); color: var(--white); border: 1px solid rgba(96,165,250,0.3); }
+.card-schools .card-btn:hover { background: var(--blue-mid); }
+.card-financiers .card-btn { background: rgba(5,150,105,0.9); color: var(--white); border: 1px solid rgba(52,211,153,0.3); }
+.card-financiers .card-btn:hover { background: #10b981; }
+
+/* IMPACT */
+.impact { background: rgba(10,22,40,0.7); border-top: 1px solid rgba(37,99,235,0.12); }
+.impact-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; margin-top: 56px; }
+.impact-card {
+  background: rgba(15,31,69,0.6);
+  border: 1px solid rgba(37,99,235,0.18);
+  border-radius: 12px; padding: 36px 30px;
+  transition: all 0.3s; position: relative; overflow: hidden;
+}
+.impact-card::after { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px; opacity: 0; transition: opacity 0.3s; }
+.impact-card:nth-child(1)::after { background: linear-gradient(90deg, var(--blue), var(--sky)); }
+.impact-card:nth-child(2)::after { background: linear-gradient(90deg, var(--gold), #fde68a); }
+.impact-card:nth-child(3)::after { background: linear-gradient(90deg, var(--green), #34d399); }
+.impact-card:nth-child(4)::after { background: linear-gradient(90deg, var(--sky), var(--blue)); }
+.impact-card:nth-child(5)::after { background: linear-gradient(90deg, #fde68a, var(--gold)); }
+.impact-card:nth-child(6)::after { background: linear-gradient(90deg, #34d399, var(--green)); }
+.impact-card:hover::after { opacity: 1; }
+.impact-card:hover { border-color: rgba(37,99,235,0.35); transform: translateY(-4px); background: rgba(26,58,143,0.3); }
+.impact-icon { font-size: 2rem; margin-bottom: 20px; display: block; }
+.impact-card h4 { font-size: 1rem; font-weight: 600; margin-bottom: 10px; color: var(--white); }
+.impact-card p { font-size: 0.87rem; color: rgba(255,255,255,0.5); line-height: 1.7; font-weight: 300; }
+
+/* CTA */
+.cta-section { text-align: center; padding: 120px 40px; position: relative; }
+.cta-section::before {
+  content: ''; position: absolute; inset: 0;
+  background: radial-gradient(ellipse 70% 60% at 50% 50%, rgba(37,99,235,0.15) 0%, transparent 70%);
+  pointer-events: none;
+}
+.cta-box {
+  max-width: 700px; margin: 0 auto;
+  background: rgba(15,31,69,0.7);
+  border: 1px solid rgba(37,99,235,0.3);
+  border-radius: 24px; padding: 72px 60px;
+  backdrop-filter: blur(16px);
+  position: relative; overflow: hidden;
+}
+.cta-box::before {
+  content: ''; position: absolute; top: -80px; left: 50%; transform: translateX(-50%);
+  width: 300px; height: 200px;
+  background: radial-gradient(ellipse, rgba(37,99,235,0.3) 0%, transparent 70%);
+  pointer-events: none;
+}
+.cta-box h2 { font-family: 'Fraunces', serif; font-size: clamp(2rem, 4vw, 3rem); font-weight: 900; letter-spacing:-1px; margin-bottom: 16px; position: relative; }
+.cta-box p { font-size: 1.05rem; color: rgba(255,255,255,0.6); margin-bottom: 40px; line-height: 1.7; font-weight:300; }
+.cta-btns { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+
+.contact-strip {
+  display: flex;
+  background: rgba(10,22,40,0.8);
+  border: 1px solid rgba(37,99,235,0.25);
+  border-radius: 12px; overflow:hidden; margin-top:32px;
+}
+.contact-info { flex:1; padding: 28px 24px; display:flex; align-items:center; gap:14px; border-right: 1px solid rgba(37,99,235,0.15); }
+.contact-info:last-child { border-right: none; }
+.contact-icon { width: 40px; height: 40px; border-radius: 8px; background: rgba(37,99,235,0.15); display: flex; align-items:center; justify-content:center; font-size: 1.1rem; flex-shrink:0; }
+.contact-label { font-size:0.7rem; color: var(--muted); text-transform:uppercase; letter-spacing:0.8px; }
+.contact-value { font-size:0.88rem; font-weight:500; color:var(--white); margin-top:2px; }
+
+/* FOOTER */
+footer {
+  background: rgba(5,11,20,0.9);
+  border-top: 1px solid rgba(37,99,235,0.15);
+  padding: 40px;
+  display: flex; align-items:center; justify-content:space-between;
+  flex-wrap: wrap; gap: 20px;
+}
+.footer-logo { font-family: 'Fraunces', serif; font-size: 1.3rem; font-weight: 900; color: var(--white); }
+.footer-logo .dot { color: var(--gold); }
+.footer-copy { font-size: 0.8rem; color: var(--muted); }
+.footer-links { display:flex; gap: 24px; }
+.footer-links a { font-size: 0.8rem; color: var(--muted); text-decoration:none; transition: color 0.2s; }
+.footer-links a:hover { color: var(--sky); }
+
+/* MOBILE */
+@media (max-width: 768px) {
+  nav { padding: 14px 20px; }
+  .nav-links { display: none; }
+  section, .cta-section { padding: 70px 20px; }
+  .hero { padding: 100px 20px 60px; }
+  .hero h1 { letter-spacing: -1px; }
+  .hero-stats { flex-direction: column; }
+  .stat { border-right: none; border-bottom: 1px solid rgba(37,99,235,0.2); }
+  .stat:last-child { border-bottom: none; }
+  .mission { grid-template-columns: 1fr; gap: 32px; padding: 50px 20px; }
+  .mission-divider { display: none; }
+  .mission-left, .mission-right { padding: 0; }
+  .how-grid { grid-template-columns: 1fr; }
+  .step { border-right: none; border-bottom: 1px solid rgba(37,99,235,0.15); }
+  .step:last-child { border-bottom: none; }
+  .audience-grid { grid-template-columns: 1fr; }
+  .impact-grid { grid-template-columns: 1fr; gap: 16px; }
+  .cta-box { padding: 48px 28px; }
+  .contact-strip { flex-direction: column; }
+  .contact-info { border-right: none; border-bottom: 1px solid rgba(37,99,235,0.15); }
+  footer { flex-direction: column; text-align: center; }
+  .footer-links { justify-content: center; }
+}
+
+/* SCROLL REVEAL */
+.reveal { opacity: 0; transform: translateY(32px); transition: opacity 0.7s ease, transform 0.7s ease; }
+.reveal.visible { opacity: 1; transform: translateY(0); }
+.reveal-delay-1 { transition-delay: 0.1s; }
+.reveal-delay-2 { transition-delay: 0.2s; }
+.reveal-delay-3 { transition-delay: 0.3s; }
+.reveal-delay-4 { transition-delay: 0.4s; }
+</style>
+</head>
+<body>
+
+<div class="bg-canvas"></div>
+<div class="deco deco-1"></div>
+<div class="deco deco-2"></div>
+<div class="deco deco-3"></div>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">ZAWA<span class="dot">.</span>LINK</div>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#schools">For Schools</a></li>
+    <li><a href="#financiers">For Financiers</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <a href="#contact" class="nav-cta">Get Started</a>
+</nav>
+
+<main>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-tag"><span class="pulse"></span> Bridging Education &amp; Finance</div>
+  <h1>Empowering Education<br>Through <em>Sponsorship</em></h1>
+  <p>Zawalink connects schools and educational institutions with financiers ready to invest in academic growth — creating a future where no school is held back by funding alone.</p>
+  <div class="hero-btns">
+    <a href="#schools" class="btn-primary">I'm a School</a>
+    <a href="#financiers" class="btn-outline">I'm a Financier</a>
+  </div>
+  <div class="hero-stats">
+    <div class="stat">
+      <div class="stat-num">200<span class="accent">+</span></div>
+      <div class="stat-label">Schools Connected</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">80<span class="accent">+</span></div>
+      <div class="stat-label">Active Financiers</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">95<span class="accent">%</span></div>
+      <div class="stat-label">Success Rate</div>
+    </div>
+  </div>
+</section>
+
+<!-- MISSION -->
+<section class="mission" id="about">
+  <div class="mission-left">
+    <p>"The bridge between a <span>school's potential</span> and a financier's vision."</p>
+  </div>
+  <div class="mission-divider"></div>
+  <div class="mission-right">
+    <p>Zawalink was built on a simple truth: great schools exist in every community, but not every school has the financial backing it deserves. We change that — by making meaningful connections between institutions and the people who can help them grow.</p>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="how" id="how">
+  <span class="section-tag reveal">How It Works</span>
+  <h2 class="section-title reveal reveal-delay-1">Simple Steps to a Stronger Future</h2>
+  <p class="section-sub reveal reveal-delay-2">Whether you're a school seeking support or a financier ready to make an impact, getting started takes minutes.</p>
+  <div class="how-grid">
+    <div class="step reveal">
+      <div class="step-num">01</div>
+      <span class="step-icon">📋</span>
+      <h3>Register Your Profile</h3>
+      <p>Create your school or financier profile with your goals, capacity, and what you're looking for in a partnership.</p>
+      <div class="step-bar"></div>
+    </div>
+    <div class="step reveal reveal-delay-1">
+      <div class="step-num">02</div>
+      <span class="step-icon">🔗</span>
+      <h3>Get Matched</h3>
+      <p>Our platform intelligently matches schools with financiers based on goals, location, and educational focus areas.</p>
+      <div class="step-bar"></div>
+    </div>
+    <div class="step reveal reveal-delay-2">
+      <div class="step-num">03</div>
+      <span class="step-icon">🤝</span>
+      <h3>Connect &amp; Collaborate</h3>
+      <p>Initiate conversations, share proposals, and build partnerships that lead to real educational progress.</p>
+      <div class="step-bar"></div>
+    </div>
+    <div class="step reveal reveal-delay-3">
+      <div class="step-num">04</div>
+      <span class="step-icon">🌱</span>
+      <h3>Grow Together</h3>
+      <p>Track impact, celebrate milestones, and expand your educational network over time.</p>
+      <div class="step-bar"></div>
+    </div>
+  </div>
+</section>
+
+<!-- FOR SCHOOLS / FOR FINANCIERS -->
+<section class="audience" id="schools">
+  <span class="section-tag reveal">Who We Serve</span>
+  <h2 class="section-title reveal reveal-delay-1">Built for Both Sides of the Partnership</h2>
+  <div class="audience-grid">
+    <div class="audience-card card-schools reveal reveal-delay-1">
+      <div class="card-deco">S</div>
+      <div class="card-icon">🏫</div>
+      <h3>For Schools &amp; Institutions</h3>
+      <p>Unlock resources that elevate your institution's potential — from infrastructure upgrades to scholarship programs.</p>
+      <ul class="card-features">
+        <li><span class="check">✓</span> Connect with verified financiers</li>
+        <li><span class="check">✓</span> Showcase your institution's vision</li>
+        <li><span class="check">✓</span> Access scholarship funding</li>
+        <li><span class="check">✓</span> Improve facilities &amp; resources</li>
+        <li><span class="check">✓</span> Track partnership progress</li>
+      </ul>
+      <a href="#contact" class="card-btn">Register Your School →</a>
+    </div>
+    <div class="audience-card card-financiers reveal reveal-delay-2" id="financiers">
+      <div class="card-deco">F</div>
+      <div class="card-icon">💼</div>
+      <h3>For Financiers &amp; Sponsors</h3>
+      <p>Make a lasting difference by investing in the next generation — transparently, purposefully, and effectively.</p>
+      <ul class="card-features">
+        <li><span class="check">✓</span> Discover verified schools in need</li>
+        <li><span class="check">✓</span> Choose causes aligned with your values</li>
+        <li><span class="check">✓</span> Track real-world impact</li>
+        <li><span class="check">✓</span> Build long-term CSR partnerships</li>
+        <li><span class="check">✓</span> Receive detailed progress reports</li>
+      </ul>
+      <a href="#contact" class="card-btn">Start Sponsoring →</a>
+    </div>
+  </div>
+</section>
+
+<!-- WHY ZAWALINK -->
+<section class="impact">
+  <span class="section-tag reveal">Why Zawalink</span>
+  <h2 class="section-title reveal reveal-delay-1">What Makes Us Different</h2>
+  <div class="impact-grid">
+    <div class="impact-card reveal">
+      <span class="impact-icon">🎯</span>
+      <h4>Purposeful Matching</h4>
+      <p>We don't just list schools and sponsors — we intelligently pair them based on goals, geography, and educational priorities.</p>
+    </div>
+    <div class="impact-card reveal reveal-delay-1">
+      <span class="impact-icon">🔒</span>
+      <h4>Verified &amp; Trusted</h4>
+      <p>Every institution and financier on our platform is vetted, ensuring partnerships built on transparency and accountability.</p>
+    </div>
+    <div class="impact-card reveal reveal-delay-2">
+      <span class="impact-icon">📊</span>
+      <h4>Measurable Impact</h4>
+      <p>Track the direct outcomes of each sponsorship — from students enrolled to facilities improved — in real time.</p>
+    </div>
+    <div class="impact-card reveal reveal-delay-1">
+      <span class="impact-icon">🌍</span>
+      <h4>Community Driven</h4>
+      <p>Built around the belief that every community deserves access to quality education, regardless of location or resources.</p>
+    </div>
+    <div class="impact-card reveal reveal-delay-2">
+      <span class="impact-icon">⚡</span>
+      <h4>Fast Onboarding</h4>
+      <p>Get your profile live and start connecting with potential partners within minutes, not weeks.</p>
+    </div>
+    <div class="impact-card reveal reveal-delay-3">
+      <span class="impact-icon">🤝</span>
+      <h4>Ongoing Support</h4>
+      <p>Our team actively supports both schools and financiers throughout the partnership journey from start to finish.</p>
+    </div>
+  </div>
+</section>
+
+<!-- CTA / CONTACT -->
+<section class="cta-section" id="contact">
+  <div class="cta-box reveal">
+    <h2>Ready to Make an Impact?</h2>
+    <p>Join hundreds of schools and financiers already building a better educational future through Zawalink.</p>
+    <div class="cta-btns">
+      <a href="mailto:info@zawalink.com" class="btn-primary">Get In Touch</a>
+      <a href="tel:+1234567890" class="btn-outline">Call Us</a>
+    </div>
+    <div class="contact-strip">
+      <div class="contact-info">
+        <div class="contact-icon">📧</div>
+        <div>
+          <div class="contact-label">Email Us</div>
+          <div class="contact-value">info@zawalink.com</div>
+        </div>
+      </div>
+      <div class="contact-info">
+        <div class="contact-icon">📞</div>
+        <div>
+          <div class="contact-label">Call Us</div>
+          <div class="contact-value">+254757050594</div>
+        </div>
+      </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="footer-logo">ZAWA<span class="dot">.</span>LINK</div>
+  <div class="footer-copy">© 2025 Zawalink. Empowering Education Through Sponsorship.</div>
+  <div class="footer-links">
+    <a href="#about">About</a>
+    <a href="#schools">Schools</a>
+    <a href="#financiers">Financiers</a>
+    <a href="#contact">Contact</a>
+  </div>
+</footer>
+
+<script>
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.12 });
+  reveals.forEach(r => observer.observe(r));
+</script>
+
+</body>
+</html>
